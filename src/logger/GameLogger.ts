@@ -129,7 +129,7 @@ export class GameLogger {
       return `\x1b[32m${"█".repeat(filled)}\x1b[90m${"░".repeat(empty)}\x1b[0m`;
     };
 
-    if (!this.verbose) {
+    if (!this.verbose && typeof process !== "undefined" && process.stdout) {
       process.stdout.write("\x1b[2J\x1b[H");
     }
 

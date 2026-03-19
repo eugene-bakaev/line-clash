@@ -1,7 +1,7 @@
 import { Grid } from "./Grid";
 import { Player } from "./Player";
 import { Unit } from "../units/Unit";
-import { CombatResolver } from "../combat/CombatResolver";
+import { CombatResolver, CombatResult } from "../combat/CombatResolver";
 import { GameLogger } from "../logger/GameLogger";
 import { UnitType } from "../units/UnitType";
 import { UnitFactory } from "../units/UnitFactory";
@@ -12,6 +12,8 @@ export interface SpawnAction {
 }
 
 export type SpawnDecision = SpawnAction | null;
+
+export type PhaseName = "resource" | "spawn" | "move" | "attack" | "baseDamage";
 
 export class TurnManager {
   private turnNumber = 0;
@@ -37,7 +39,13 @@ export class TurnManager {
     return this.baseDamagePhase();
   }
 
-  private resourcePhase(): void {
+  /** Start a new turn (increment counter, reset logger). Call phases individually after this. */
+  beginTurn(): void {
+    this.turnNumber++;
+    this.logger.turnStart(this.turnNumber);
+  }
+
+  resourcePhase(): void {
     this.logger.phase("Resource");
     this.player1.gainResources(this.resourcePerTurn);
     this.player2.gainResources(this.resourcePerTurn);
@@ -45,7 +53,7 @@ export class TurnManager {
     this.logger.resourceGain(this.player2, this.resourcePerTurn);
   }
 
-  private spawnPhase(p1Spawn: SpawnDecision, p2Spawn: SpawnDecision): void {
+  spawnPhase(p1Spawn: SpawnDecision, p2Spawn: SpawnDecision): void {
     this.logger.phase("Spawn");
     this.trySpawn(this.player1, p1Spawn);
     this.trySpawn(this.player2, p2Spawn);
@@ -71,7 +79,7 @@ export class TurnManager {
     }
   }
 
-  private movePhase(): void {
+  movePhase(): void {
     this.logger.phase("Move");
     const units = this.grid.getAllUnits();
 
@@ -114,7 +122,7 @@ export class TurnManager {
     }
   }
 
-  private attackPhase(): void {
+  attackPhase(): CombatResult {
     this.logger.phase("Attack");
     const result = this.combatResolver.resolve(this.grid);
 
@@ -128,9 +136,11 @@ export class TurnManager {
     if (result.attacks.length === 0) {
       console.log("    No combat");
     }
+
+    return result;
   }
 
-  private baseDamagePhase(): Player | null {
+  baseDamagePhase(): Player | null {
     this.logger.phase("Base Damage");
     let anyDamage = false;
 

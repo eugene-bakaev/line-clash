@@ -1,0 +1,122 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #161616;
+  color: #eee;
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  gap: 16px;
+  min-height: 100vh;
+}
+
+.app__title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ccc;
+  letter-spacing: 2px;
+}
+
+.app__players {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  max-width: 800px;
+  justify-content: space-between;
+}
+
+.app__phase-container {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app__phase {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 20px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  min-width: 220px;
+  text-align: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.app__phase--resource {
+  background: rgba(255, 200, 50, 0.15);
+  color: #eec040;
+  border: 1px solid rgba(255, 200, 50, 0.3);
+}
+
+.app__phase--spawn {
+  background: rgba(80, 200, 120, 0.15);
+  color: #5dcc80;
+  border: 1px solid rgba(80, 200, 120, 0.3);
+}
+
+.app__phase--move {
+  background: rgba(80, 160, 255, 0.15);
+  color: #60a8ff;
+  border: 1px solid rgba(80, 160, 255, 0.3);
+}
+
+.app__phase--attack {
+  background: rgba(255, 80, 60, 0.15);
+  color: #ff6655;
+  border: 1px solid rgba(255, 80, 60, 0.3);
+}
+
+.app__phase--baseDamage {
+  background: rgba(255, 50, 50, 0.2);
+  color: #ff5544;
+  border: 1px solid rgba(255, 50, 50, 0.4);
+}
+
+.app__phase--planning {
+  background: rgba(200, 180, 60, 0.15);
+  color: #ccb840;
+  border: 1px solid rgba(200, 180, 60, 0.3);
+  animation: planning-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes planning-pulse {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+.app__battlefield {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.app__winner {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffd700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  padding: 12px 24px;
+  background: rgba(255, 215, 0, 0.1);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 8px;
+  animation: winner-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes winner-pulse {
+  from {
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+  }
+  to {
+    text-shadow: 0 0 40px rgba(255, 215, 0, 0.8);
+  }
+}

@@ -1,0 +1,77 @@
+.spawn-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.spawn-controls__row {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+  height: 60px;
+}
+
+.spawn-btn {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  border: 1px solid #3a3a3a;
+  background: #222;
+  color: #ccc;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.spawn-btn:hover:not(:disabled) {
+  background: #333;
+}
+
+.spawn-btn:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.spawn-btn--left:not(:disabled) {
+  border-color: rgba(60, 100, 220, 0.4);
+}
+.spawn-btn--left:hover:not(:disabled) {
+  background: rgba(60, 100, 220, 0.2);
+}
+
+.spawn-btn--right:not(:disabled) {
+  border-color: rgba(220, 60, 60, 0.4);
+}
+.spawn-btn--right:hover:not(:disabled) {
+  background: rgba(220, 60, 60, 0.2);
+}
+
+/* Selected state */
+.spawn-btn--selected.spawn-btn--left {
+  background: rgba(60, 100, 220, 0.4);
+  border-color: #4477ee;
+  color: #fff;
+  box-shadow: 0 0 8px rgba(60, 100, 220, 0.3);
+}
+
+.spawn-btn--selected.spawn-btn--right {
+  background: rgba(220, 60, 60, 0.4);
+  border-color: #ee4455;
+  color: #fff;
+  box-shadow: 0 0 8px rgba(220, 60, 60, 0.3);
+}
+
+.spawn-btn__name {
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.spawn-btn__cost {
+  font-size: 9px;
+  opacity: 0.7;
+}

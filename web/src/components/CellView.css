@@ -1,0 +1,140 @@
+.cell {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 11px;
+  position: relative;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid #3a3a3a;
+}
+
+/* Empty */
+.cell--empty {
+  background: #222;
+}
+
+.cell__dot {
+  color: #444;
+  font-size: 16px;
+}
+
+/* Threat zones */
+.cell--threat-p1 {
+  background: rgba(60, 100, 220, 0.3);
+  border-color: rgba(60, 100, 220, 0.4);
+}
+.cell--threat-p2 {
+  background: rgba(220, 60, 60, 0.3);
+  border-color: rgba(220, 60, 60, 0.4);
+}
+.cell--threat-both {
+  background: rgba(180, 60, 180, 0.35);
+  border-color: rgba(180, 60, 180, 0.45);
+}
+
+/* Bases */
+.cell--base {
+  font-size: 20px;
+}
+.cell--base-left {
+  background: #1e4488;
+  border-color: #3366cc;
+}
+.cell--base-right {
+  background: #882222;
+  border-color: #cc3333;
+}
+.cell__base-icon {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+}
+
+/* Base being damaged */
+.cell--base-damaged {
+  animation: base-damage-flash 0.4s ease-in-out 3;
+}
+
+@keyframes base-damage-flash {
+  0%, 100% { box-shadow: none; }
+  50% {
+    box-shadow: inset 0 0 20px rgba(255, 50, 50, 0.8);
+    background: rgba(255, 50, 50, 0.4);
+  }
+}
+
+/* Units */
+.cell--unit {
+  border-radius: 2px;
+}
+.cell--unit-left {
+  background: #2a55bb;
+  border-color: #4477ee;
+}
+.cell--unit-right {
+  background: #bb2a3a;
+  border-color: #ee4455;
+}
+
+.unit__name {
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.unit__hp-bar {
+  width: 36px;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 2px;
+  margin-top: 3px;
+  overflow: hidden;
+}
+
+.unit__hp-fill {
+  height: 100%;
+  background: #5d5;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.unit__hp-text {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 9px;
+  margin-top: 1px;
+}
+
+/* Spawn animation */
+.cell--spawning {
+  animation: spawn-pop 0.4s ease-out;
+}
+
+@keyframes spawn-pop {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.3;
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Attack flash */
+.cell--attacked {
+  animation: attack-flash 0.3s ease-in-out 2;
+}
+
+@keyframes attack-flash {
+  0%, 100% { box-shadow: none; }
+  50% {
+    box-shadow: inset 0 0 15px rgba(255, 200, 50, 0.7), 0 0 8px rgba(255, 200, 50, 0.4);
+  }
+}
