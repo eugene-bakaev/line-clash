@@ -9,8 +9,9 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "paths": {
-      "@engine/*": ["../src/*"]
+      "@engine/*": ["../src/*"],
+      "@shared/*": ["../shared/*"]
     }
   },
-  "include": ["src", "../src"]
+  "include": ["src", "../src", "../shared"]
 }

@@ -142,12 +142,16 @@ export class TurnManager {
 
   baseDamagePhase(): Player | null {
     this.logger.phase("Base Damage");
-    let anyDamage = false;
 
+    // 1) Bases attack adjacent enemy units first
+    this.baseAttacks(this.player1);
+    this.baseAttacks(this.player2);
+
+    // 2) Surviving units adjacent to enemy base deal damage
+    let anyDamage = false;
     const units = this.grid.getAllUnits();
     for (const unit of units) {
       const enemyBase = unit.direction === 1 ? this.player2.base : this.player1.base;
-      // Unit is adjacent to enemy base
       if (unit.col + unit.direction === enemyBase.column) {
         const damage = 1;
         enemyBase.takeDamage(damage);
@@ -160,10 +164,27 @@ export class TurnManager {
       this.logger.noBaseDamage();
     }
 
-    // Check for game over
     if (this.player2.base.isDestroyed()) return this.player1;
     if (this.player1.base.isDestroyed()) return this.player2;
     return null;
+  }
+
+  private baseAttacks(player: Player): void {
+    const base = player.base;
+    const attackCol = base.attackColumn;
+
+    for (let r = 0; r < this.grid.rows; r++) {
+      const cell = this.grid.getCell(r, attackCol);
+      if (cell?.unit && cell.unit.owner !== player) {
+        const target = cell.unit;
+        target.takeDamage(base.attackDamage);
+        this.logger.baseAttack(player, target, base.attackDamage);
+        if (target.isDead()) {
+          this.logger.kill({ unit: target, killer: target }); // killed by base
+          this.grid.removeUnit(target);
+        }
+      }
+    }
   }
 
   getTurnNumber(): number {

@@ -50,6 +50,11 @@
   background: rgba(80, 200, 120, 0.35);
 }
 
+.game-controls__btn--ready {
+  background: rgba(80, 200, 120, 0.35);
+  border-color: rgba(80, 200, 120, 0.7);
+}
+
 .game-controls__btn--reset {
   border-color: #664;
 }

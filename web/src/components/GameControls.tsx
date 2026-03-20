@@ -5,10 +5,8 @@ interface GameControlsProps {
   isPlanning: boolean;
   isOver: boolean;
   turnNumber: number;
-  speed: number;
   onCommit: () => void;
   onReset: () => void;
-  onSpeedChange: (speed: number) => void;
 }
 
 export function GameControls({
@@ -16,10 +14,8 @@ export function GameControls({
   isPlanning,
   isOver,
   turnNumber,
-  speed,
   onCommit,
   onReset,
-  onSpeedChange,
 }: GameControlsProps) {
   return (
     <div className="game-controls">
@@ -38,18 +34,6 @@ export function GameControls({
       <div className="game-controls__right">
         <span className="game-controls__turn">Turn {turnNumber}</span>
         {isPlaying && <span className="game-controls__playing">Playing...</span>}
-        <label className="game-controls__speed">
-          Speed:
-          <select
-            value={speed}
-            onChange={(e) => onSpeedChange(Number(e.target.value))}
-          >
-            <option value={2000}>Slow</option>
-            <option value={1000}>Normal</option>
-            <option value={500}>Fast</option>
-            <option value={200}>Turbo</option>
-          </select>
-        </label>
       </div>
     </div>
   );

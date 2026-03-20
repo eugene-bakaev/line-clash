@@ -7,6 +7,15 @@ export default defineConfig({
   resolve: {
     alias: {
       "@engine": path.resolve(__dirname, "../src"),
+      "@shared": path.resolve(__dirname, "../shared"),
+    },
+  },
+  server: {
+    proxy: {
+      "/ws": {
+        target: "ws://localhost:3000",
+        ws: true,
+      },
     },
   },
 });

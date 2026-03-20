@@ -26,6 +26,52 @@ body {
   letter-spacing: 2px;
 }
 
+.app__status {
+  font-size: 16px;
+  color: #888;
+  padding: 40px;
+}
+
+.app__connection-bar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.app__role {
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.app__role--p1 {
+  background: rgba(60, 100, 220, 0.2);
+  color: #6699ee;
+  border: 1px solid rgba(60, 100, 220, 0.4);
+}
+
+.app__role--p2 {
+  background: rgba(220, 60, 60, 0.2);
+  color: #ee6655;
+  border: 1px solid rgba(220, 60, 60, 0.4);
+}
+
+.app__role--spectator {
+  background: rgba(150, 150, 150, 0.15);
+  color: #aaa;
+  border: 1px solid rgba(150, 150, 150, 0.3);
+}
+
+.app__waiting {
+  color: #cc9944;
+  animation: planning-pulse 1.5s ease-in-out infinite alternate;
+}
+
+.spawn-controls-placeholder {
+  width: 180px;
+}
+
 .app__players {
   display: flex;
   gap: 24px;

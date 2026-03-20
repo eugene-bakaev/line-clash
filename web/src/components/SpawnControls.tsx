@@ -1,52 +1,45 @@
-import { UNIT_TYPES } from "@engine/units/UnitType";
-import type { UnitType } from "@engine/units/UnitType";
-import type { SpawnDecision } from "@engine/game/TurnManager";
+import { UNIT_LIST } from "@shared/protocol";
 import type { PlayerSnapshot } from "../state/snapshot";
 import "./SpawnControls.css";
 
 interface SpawnControlsProps {
   player: PlayerSnapshot;
   rows: number;
-  currentSpawn: SpawnDecision;
-  onSpawn: (decision: SpawnDecision) => void;
+  currentSpawn: { unitTypeName: string; row: number } | null;
+  onSpawn: (unitTypeName: string, row: number) => void;
+  onClear: () => void;
   disabled: boolean;
 }
 
-const UNIT_LIST: { type: UnitType; abbrev: string }[] = [
-  { type: UNIT_TYPES.Soldier, abbrev: "SOL" },
-  { type: UNIT_TYPES.Archer, abbrev: "ARC" },
-  { type: UNIT_TYPES.Knight, abbrev: "KNI" },
-];
-
-export function SpawnControls({ player, rows, currentSpawn, onSpawn, disabled }: SpawnControlsProps) {
-  const isSelected = (unitType: UnitType, row: number) =>
+export function SpawnControls({ player, rows, currentSpawn, onSpawn, onClear, disabled }: SpawnControlsProps) {
+  const isSelected = (unitName: string, row: number) =>
     currentSpawn !== null &&
-    currentSpawn.unitType === unitType &&
+    currentSpawn.unitTypeName === unitName &&
     currentSpawn.row === row;
 
   return (
     <div className={`spawn-controls spawn-controls--${player.side}`}>
       {Array.from({ length: rows }, (_, row) => (
         <div key={row} className="spawn-controls__row">
-          {UNIT_LIST.map(({ type, abbrev }) => {
-            const canAfford = player.resources >= type.cost;
-            const selected = isSelected(type, row);
+          {UNIT_LIST.map((unit) => {
+            const canAfford = player.resources >= unit.cost;
+            const selected = isSelected(unit.name, row);
             return (
               <button
-                key={type.name}
+                key={unit.name}
                 className={`spawn-btn spawn-btn--${player.side} ${selected ? "spawn-btn--selected" : ""}`}
                 disabled={disabled || !canAfford}
-                title={`${type.name} (${type.cost}💰 ${type.hp}hp spd:${type.speed})`}
+                title={`${unit.name} (${unit.cost}💰 ${unit.hp}hp spd:${unit.speed})`}
                 onClick={() => {
                   if (selected) {
-                    onSpawn(null); // deselect
+                    onClear();
                   } else {
-                    onSpawn({ unitType: type, row });
+                    onSpawn(unit.name, row);
                   }
                 }}
               >
-                <span className="spawn-btn__name">{abbrev}</span>
-                <span className="spawn-btn__cost">{type.cost}💰</span>
+                <span className="spawn-btn__name">{unit.abbrev}</span>
+                <span className="spawn-btn__cost">{unit.cost}💰</span>
               </button>
             );
           })}

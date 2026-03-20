@@ -57,6 +57,12 @@ export class GameLogger {
     if (this.verbose) console.log(`    ${msg}`);
   }
 
+  baseAttack(player: Player, target: Unit, damage: number): void {
+    const msg = `🏰 ${player.name}'s base hits ${target.type.name}#${target.id} for ${damage} dmg`;
+    this.turnEvents.push(msg);
+    if (this.verbose) console.log(`    ${msg}`);
+  }
+
   baseDamage(base: Base, attacker: Unit, damage: number): void {
     const owner = attacker.direction === 1 ? "right" : "left";
     const msg = `${attacker.type.name}#${attacker.id} damages ${owner} base! (${base.hp}/${base.maxHp})`;

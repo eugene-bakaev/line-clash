@@ -10,6 +10,8 @@ export function GameBoard({ snapshot }: GameBoardProps) {
   const { grid, cols, player1, player2, threatMap, newlySpawned, attackedCells, damagedBases } = snapshot;
 
   const newlySpawnedSet = new Set(newlySpawned);
+  const attackedCellsSet = new Set(attackedCells);
+  const damagedBasesSet = new Set(damagedBases);
 
   return (
     <div
@@ -24,8 +26,8 @@ export function GameBoard({ snapshot }: GameBoardProps) {
 
           const threat = threatMap[`${cell.row},${cell.col}`];
           const isNewlySpawned = cell.unit ? newlySpawnedSet.has(cell.unit.id) : false;
-          const isAttacked = attackedCells.has(`${cell.row},${cell.col}`);
-          const isBaseDamaged = damagedBases.has(`${cell.row},${cell.col}`);
+          const isAttacked = attackedCellsSet.has(`${cell.row},${cell.col}`);
+          const isBaseDamaged = damagedBasesSet.has(`${cell.row},${cell.col}`);
 
           return (
             <CellView

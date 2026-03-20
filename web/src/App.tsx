@@ -21,17 +21,23 @@ export function App() {
     allEvents,
     isPlaying,
     isPlanning,
-    speed,
+    connected,
     p1Spawn,
     p2Spawn,
     setP1Spawn,
     setP2Spawn,
     commitTurn,
     reset,
-    setSpeed,
   } = useGameRunner();
 
-  if (!snapshot) return null;
+  if (!connected || !snapshot) {
+    return (
+      <div className="app">
+        <h1 className="app__title">⚔ Line Clash</h1>
+        <div className="app__status">Connecting to server...</div>
+      </div>
+    );
+  }
 
   const phaseLabel = isPlanning
     ? "⏳ Choose your units!"
@@ -48,10 +54,8 @@ export function App() {
         isPlanning={isPlanning}
         isOver={snapshot.isOver}
         turnNumber={snapshot.turnNumber}
-        speed={speed}
         onCommit={commitTurn}
         onReset={reset}
-        onSpeedChange={setSpeed}
       />
 
       <div className="app__players">
@@ -72,7 +76,8 @@ export function App() {
           player={snapshot.player1}
           rows={snapshot.rows}
           currentSpawn={p1Spawn}
-          onSpawn={setP1Spawn}
+          onSpawn={(unitTypeName, row) => setP1Spawn({ unitTypeName, row })}
+          onClear={() => setP1Spawn(null)}
           disabled={!isPlanning}
         />
         <GameBoard snapshot={snapshot} />
@@ -80,7 +85,8 @@ export function App() {
           player={snapshot.player2}
           rows={snapshot.rows}
           currentSpawn={p2Spawn}
-          onSpawn={setP2Spawn}
+          onSpawn={(unitTypeName, row) => setP2Spawn({ unitTypeName, row })}
+          onClear={() => setP2Spawn(null)}
           disabled={!isPlanning}
         />
       </div>
